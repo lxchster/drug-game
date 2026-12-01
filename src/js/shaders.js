@@ -658,7 +658,7 @@ uniform float uTime, uPulse, uThrob, uCalm, uBlink;
 uniform float e_warp, e_breathe, e_hue, e_sat, e_bright, e_warm, e_chroma, e_trails, e_double, e_blur,
   e_tunnel, e_pattern, e_grain, e_glow, e_sharp, e_nod, e_hole, e_anx, e_spin, e_fold, e_hyper;
 uniform float e_melt, e_nyst, e_white, e_syn, e_stretch, e_slice, e_flat, e_sick;
-uniform float uBeat, uSmoke, uLiminal;
+uniform float uBeat, uSmoke, uLiminal, uStep;
 uniform vec3 uSmokeColor;
 
 
@@ -890,11 +890,12 @@ void main(){
 
   // feedback trails
   if(e_trails > 0.001){
-    vec2 pu = (uv-0.5)*(1.0-0.006*e_trails*sin(t*0.4)-0.002*e_trails)+0.5;
+    // uStep: how long since the last picture, in sixtieths of a second
+    vec2 pu = (uv-0.5)*(1.0-(0.006*e_trails*sin(t*0.4)+0.002*e_trails)*uStep)+0.5;
     vec3 prev = texture(uPrev, pu).rgb;
     float k = clamp(e_trails,0.0,1.0)*0.88;
-    col = mix(col, max(col, prev*0.985), k*0.45);
-    col = mix(col, prev, k*0.62);
+    col = mix(col, max(col, prev*pow(0.985, uStep)), 1.0-pow(1.0-k*0.45, uStep));
+    col = mix(col, prev, 1.0-pow(1.0-k*0.62, uStep));
   }
 
   // somewhere else is seen differently: light bleeds, the edges swim, nothing is quite sharp

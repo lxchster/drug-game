@@ -42,9 +42,10 @@ thoughts and random "moments" (time loops, being sick, missing time and so on). 
 colours richer and lights glow, but has no synaesthesia, rainbow or pattern visuals at any
 strength, including what it adds to mixtures. Mixing is sometimes fatal.
 
-The game draws at most 60 frames a second (30 in menus, and only once behind the pause menu)
-and limits its own resolution to spare the graphics card, lowering it when frames take too long.
-**Quality** in the Esc menu raises or lowers that limit.
+The game draws 60 frames a second by default (30 in menus, and only once behind the pause
+menu). **Frame rate** in the Esc menu can instead match your monitor's refresh rate, which works
+the graphics card harder. The game limits its own resolution, lowering it when frames take too
+long for the chosen rate; **Quality** in the same menu raises or lowers that limit.
 
 The first launch after an update spends about 25 seconds preparing the graphics for both main
 places before the start buttons work. Later launches reuse that work and take a few seconds.

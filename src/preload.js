@@ -12,5 +12,6 @@ contextBridge.exposeInMainWorld('desktop', {
   tapStart: (rate, audio, status) => { onAudio = audio; onStatus = status; ipcRenderer.send('tap-start', Math.round(rate)); },
   tapStop: () => { onAudio = () => {}; onStatus = () => {}; ipcRenderer.send('tap-stop'); },
   // one of the game's own recordings, from its sounds folder
-  sound: file => ipcRenderer.invoke('sound', String(file))
+  sound: file => ipcRenderer.invoke('sound', String(file)),
+  refreshRate: () => ipcRenderer.invoke('refresh-rate')
 });

@@ -697,6 +697,8 @@ window.GameAudio = class {
     this.fx = fx;
     this.ear = ear;
     const now = c.currentTime, k = 0.15;
+    const frames = Math.max(0, Math.min(6, (now - (this.updated ?? now)) * 60));   // sixtieths since last time
+    this.updated = now;
     const clamp = v => Math.max(0, Math.min(1, v || 0));
     const set = (param, v, tc = k) => this.steer(param, v, tc);
     const open = (name, level) => this.valves[name](level);
@@ -812,9 +814,9 @@ window.GameAudio = class {
       for (let i = 0; i < 7; i++) low += this.bins[i];
       low /= 7 * 255;
       if (low > this.energy * 1.12 + 0.025 && low > 0.25) this.beat = 1;
-      this.energy += (low - this.energy) * 0.12;
+      this.energy += (low - this.energy) * (1 - Math.pow(0.88, frames));
     }
-    this.beat *= 0.9;
+    this.beat *= Math.pow(0.9, frames);
 
     // your body, which also drops away when you do
     set(this.body.gain, 1 - away * away * 0.9, 0.5);

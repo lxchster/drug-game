@@ -90,7 +90,7 @@
     const place = () => S.loc;
     const at = name => S.loc.chores[name];
     const hand = { pos: POSE.down.slice(), id: 0, fill: 1, ember: 0, flame: 0, tilt: 0, pour: 0, color: [1, 1, 1] };
-    let smoke = 0, smokeColor = [0.75, 0.75, 0.78], holding = null, tapped = 0, mirrorHand = 0;
+    let smoke = 0, smokeColor = [0.75, 0.75, 0.78], holding = null, tapped = 0, mirrorHand = 0, mirrorAt = 0;
 
     function fresh(loc) {
       const spots = loc.litter.slice().sort(() => Math.random() - 0.5).slice(0, 4);
@@ -458,8 +458,8 @@
       const tremor = (S.fx.jitter * 0.005 + 0.0007) * (S.comfort ? 0.4 : 1);
       v.uHeld = hand.id;
       v.uHand = [
-        hand.pos[0] + Math.sin(S.t * 1.7) * 0.004 + Math.sin(S.t * 0.9) * S.fx.sway * 0.025 + (Math.random() - 0.5) * tremor,
-        hand.pos[1] + Math.sin(S.t * 2.3) * 0.003 + (Math.random() - 0.5) * tremor + (intake && intake.bite ? intake.bite * 0.012 : 0),
+        hand.pos[0] + Math.sin(S.t * 1.7) * 0.004 + Math.sin(S.t * 0.9) * S.fx.sway * 0.025 + S.shake[2] * tremor,
+        hand.pos[1] + Math.sin(S.t * 2.3) * 0.003 + S.shake[3] * tremor + (intake && intake.bite ? intake.bite * 0.012 : 0),
         hand.pos[2]];
       v.uItemColor = hand.color; v.uFill = hand.fill; v.uEmber = hand.ember; v.uFlame = hand.flame;
       v.uTilt = hand.tilt; v.uPour = hand.pour;
@@ -469,11 +469,13 @@
       const key = intake && intake.entry.key;
       if (key === 'smoke' || key === 'vape') {
         const st = intake.entry.method.steps[intake.i], up = st.pose === 'mouth' && (st.type !== 'hold' || !!S.keys.KeyE || intake.i > 0);
-        mirrorHand += ((up ? 1 : 0) - mirrorHand) * 0.12;
+        const since = clamp((S.t - mirrorAt) * 60, 0, 6);
+        mirrorHand += ((up ? 1 : 0) - mirrorHand) * (1 - Math.pow(0.88, since));
         const k = mirrorHand, low = [0.2, -0.43, 0.2], high = [0.215, -0.1, 0.035];
         seen = [...low.map((n, i) => n + (high[i] - n) * k), key === 'vape' ? 2 : 1];
         if (intake.show) mouth = intake.show.mode === 'show' || intake.show.mode === 'rest' || intake.show.mode === 'result' ? 0.7 : 0.15;
       } else mirrorHand = 0;
+      mirrorAt = S.t;
       v.uHandM = seen; v.uMouth = mouth;
       puffs.uniforms(v, 0.14 + 0.48 * Math.min(1.3, S.lamp ? S.lampBright : 0.12));
     }

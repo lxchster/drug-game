@@ -1,6 +1,6 @@
 // Desktop shell: one native window, no browser chrome and no network access.
 // To play Spotify in the room, a small helper listens to the Spotify app only.
-const { app, BrowserWindow, Menu, session, ipcMain, shell } = require('electron');
+const { app, BrowserWindow, Menu, session, ipcMain, shell, screen } = require('electron');
 const { spawn } = require('child_process');
 const path = require('path');
 const fs = require('fs');
@@ -119,6 +119,8 @@ if (!app.requestSingleInstanceLock()) {
       if (Number.isInteger(rate) && rate >= 8000 && rate <= 192000) startTap(rate);
     });
     ipcMain.on('tap-stop', stopTap);
+    // how many times a second the monitor showing the game redraws
+    ipcMain.handle('refresh-rate', () => win && !win.isDestroyed() ? screen.getDisplayMatching(win.getBounds()).displayFrequency : 0);
     // only plain names inside the sounds folder
     ipcMain.handle('sound', async (event, file) => {
       if (!/^[a-z0-9_]+\.(ogg|mp3|wav|flac)$/.test(file)) return null;

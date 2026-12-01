@@ -101,12 +101,14 @@ window.createSmoke = () => {
       const ready = queue.filter(q => q.t <= 0);
       queue = queue.filter(q => q.t > 0);
       ready.forEach(q => q.fn());
+      // random drifting spreads with the square root of time, so any frame rate looks alike
+      const stir = 0.1 * Math.sqrt(dt * 60);
       for (const s of puffs) {
         s.age += dt;
         const slow = Math.exp(-s.drag * dt);
         for (let i = 0; i < 3; i++) {
           if (s.goal) s.v[i] += (s.goal[i] - s.p[i]) * s.pull * dt;
-          s.v[i] = s.v[i] * slow + (Math.random() - 0.5) * s.turb * dt * 6;
+          s.v[i] = s.v[i] * slow + (Math.random() - 0.5) * s.turb * stir;
         }
         s.v[1] += s.rise * dt;
         for (let i = 0; i < 3; i++) s.p[i] += s.v[i] * dt;

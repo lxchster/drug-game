@@ -26,7 +26,8 @@
     overTime: 0, blink: 0, blackoutT: 0, nextBlackout: 20, collapse: -1,
     nextThought: 3, figure: [3.4, 0, 4.4, 0], 
     bpm: 70, temp: 36.8, resp: 14, anx: 0, clock: 22 * 60, bodyHist: [],
-    target3d: null, noticeTimer: 0, frameAvg: 16, qualityCap: .6
+    target3d: null, noticeTimer: 0, frameAvg: 16, qualityCap: .6,
+    fpsLimit: 60, monitorHz: 60, shake: [0, 0, 0, 0], shookAt: 0, playedFps: 0
   };
 
   const audio = new GameAudio();
@@ -222,6 +223,7 @@
     for (const id of ['title', 'cabinet', 'mini', 'pause', 'report', 'radio', 'lamp']) $(id).classList.toggle('hidden', id !== mode);
     $('hud').classList.toggle('hidden', mode === 'title' || mode === 'report');
     if (mode === 'pause') $('btn-travel').textContent = S.loc.id === 'city' ? 'Go to the forest hut' : 'Go back to the city';
+    if (mode === 'pause') { S.playedFps = S.hasPlayed ? Math.round(1000 / S.frameAvg) : 0; askMonitor(); }
     S.keys = {};
     S.lookQueue.length = 0;
     S.moveHistory.length = 0;
@@ -814,11 +816,14 @@
   let due = 0;
   function frame(now) {
     requestAnimationFrame(frame);
-    // no faster than needed, to spare the graphics card: 60 a second in play, 30 in menus
+    // 60 a second in play unless you ask for the monitor's own rate; 30 in menus
     const playing = S.mode === 'play' || S.mode === 'mini';
-    const gap = 1000 / (playing ? 60 : 30);
-    if (now < due - 2) return;
-    due = Math.max(due + gap, now + gap - 6);
+    const limit = playing ? S.fpsLimit : 30;        // 0: every time the monitor redraws
+    if (limit) {
+      const gap = 1000 / limit;
+      if (now < due - 2) return;
+      due = Math.max(due + gap, now + gap - 6);
+    }
     const dt = Math.min(0.06, Math.max(0.001, (now - last) / 1000));
     const raw = now - last;
     last = now;
@@ -849,10 +854,11 @@
     // the fire gutters low and bright
     v.uFire = S.fire;
 
+    if (now - S.shookAt >= 15) { S.shookAt = now; S.shake = S.shake.map(() => Math.random() - 0.5); }
     const jit = f.jitter * I * soft * 0.006;
     const sway = f.sway * I * soft, spin = f.spin * I * soft, breathe = f.breathe * I * soft;
-    let yaw = S.yaw + Math.sin(S.t * 0.71) * sway * 0.11 + (Math.random() - .5) * jit + Math.sin(S.t * 0.9) * spin * 0.2;
-    let pitch = S.pitch + Math.sin(S.t * 0.93 + 1) * sway * 0.07 + (Math.random() - .5) * jit + Math.sin(S.t * 0.6) * spin * 0.05;
+    let yaw = S.yaw + Math.sin(S.t * 0.71) * sway * 0.11 + S.shake[0] * jit + Math.sin(S.t * 0.9) * spin * 0.2;
+    let pitch = S.pitch + Math.sin(S.t * 0.93 + 1) * sway * 0.07 + S.shake[1] * jit + Math.sin(S.t * 0.6) * spin * 0.05;
     const pull = v.e_pull;
     let roll = Math.sin(S.t * 0.57) * sway * 0.13 + Math.sin(S.t * 0.33) * spin * 0.35 + Math.sin(S.t * .4) * breathe * .025;
     roll += pull * (0.45 + 0.3 * Math.sin(S.t * 0.45));
@@ -929,6 +935,8 @@
     // behind the pause menu and the report nothing moves, so one picture will do
     const still = S.mode === 'pause' || S.mode === 'report'
       ? [S.mode, S.intensity, S.comfort, S.qualityCap, canvas.clientWidth, canvas.clientHeight, S.loc.id].join() : '';
+    // how many sixtieths of a second this picture stands for, so that trails fade at one speed
+    v.uStep = hold ? 1 : clamp(dt * 60, 0.2, 4);
     if (now - S.lastRender >= hold && (!still || still !== S.drawn) && renderer.render(v)) { S.lastRender = now; S.drawn = still; }
     audio.listener(eye, view.fwd);
     const quiet = S.mode === 'title' || S.mode === 'report';
@@ -967,13 +975,15 @@
     }
 
     // keep the frame rate comfortable, leaving the graphics card time to rest
-    if (raw < 200 && !hold && playing) S.frameAvg += (raw - S.frameAvg) * 0.04;
+    if (raw < 200 && !hold && playing) { S.frameAvg += (raw - S.frameAvg) * 0.04; S.hasPlayed = true; }
     S.qTimer = (S.qTimer || 0) + dt;
     if (S.qTimer > 1.5) {
       S.qTimer = 0;
       const busy = renderer.gpuTime;      // 0 where it cannot be measured
-      if ((S.frameAvg > 26 || busy > 11.5) && renderer.scale > 0.3) renderer.scale = Math.max(0.3, renderer.scale - 0.08);
-      else if (S.frameAvg < 18.5 && busy < 7.5 && renderer.scale < S.qualityCap) renderer.scale = Math.min(S.qualityCap, renderer.scale + 0.05);
+      // the time each frame may take; a fast monitor leaves less to spare for resting
+      const target = S.fpsLimit || S.monitorHz, budget = 1000 / target, fast = target > 90;
+      if ((S.frameAvg > budget * 1.5 || busy > budget * (fast ? 0.85 : 0.69)) && renderer.scale > 0.3) renderer.scale = Math.max(0.3, renderer.scale - 0.08);
+      else if (S.frameAvg < budget * 1.11 && busy < budget * (fast ? 0.6 : 0.45) && renderer.scale < S.qualityCap) renderer.scale = Math.min(S.qualityCap, renderer.scale + 0.05);
     }
   }
 
@@ -1046,6 +1056,22 @@
   slider('opt-intensity', 'intensity', x => { S.intensity = x / 100; });
   slider('opt-volume', 'volume', x => { audio.volume = x / 100; });
   slider('opt-quality', 'quality', x => { S.qualityCap = 0.3 + x / 100 * 0.6; renderer.scale = S.qualityCap; renderer.scenePixels = 0.35e6 + x / 100 * 1.15e6; });
+  // asked again each time the menu opens, in case the window has moved to another screen
+  function showRate() {
+    $('opt-fps').options[1].textContent = `Match my monitor (${S.monitorHz} Hz)`;
+    const wanted = S.fpsLimit || S.monitorHz;
+    $('fps-note').textContent = (S.playedFps ? `Last in play: ${S.playedFps} fps. ` : '') +
+      (wanted > 60 ? 'Higher rates work the graphics card harder, and may lower the resolution to keep up.' : '');
+  }
+  function askMonitor() {
+    showRate();
+    const asked = window.desktop && window.desktop.refreshRate ? window.desktop.refreshRate() : null;
+    if (asked) asked.then(hz => { if (hz > 1) S.monitorHz = Math.round(hz); showRate(); }).catch(() => {});
+  }
+  const rate = $('opt-fps');
+  rate.onchange = () => { S.fpsLimit = +rate.value; save('fps', +rate.value); S.frameAvg = 1000 / (S.fpsLimit || S.monitorHz); S.playedFps = 0; showRate(); };
+  if (saved.fps === 0 || saved.fps === 60) { S.fpsLimit = saved.fps; rate.value = String(saved.fps); }
+  askMonitor();
   makeKnob($('knob-sens'), {
     min: 0.2, max: 3, step: 0.05, value: saved.sens ?? 1,
     format: x => x.toFixed(2) + '×',
