@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALTERED — a night in</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view" aria-label="3D view"></canvas>
+<div id="fade" role="status"></div>
+
+<div id="hud" class="hidden">
+  <div id="status" class="panel">
+    <div id="s-name">Sober</div>
+    <div id="s-phase">Walk up to things and press E</div>
+    <div class="bar"><i id="s-progress"></i></div>
+    <div id="s-clock"></div>
+  </div>
+  <div id="vitals" class="panel">
+    <div><span>Heart</span><b id="v-bpm"></b></div>
+    <div><span>Temp</span><b id="v-temp"></b></div>
+    <div><span>Breaths</span><b id="v-resp"></b></div>
+    <div><span>Anxiety</span><div class="bar"><i id="v-anx"></i></div></div>
+    <div><span>Hydration</span><div class="bar"><i id="v-water"></i></div></div>
+  </div>
+  <div id="tasks" class="panel"></div>
+  <div id="crosshair"></div>
+  <div id="prompt"></div>
+  <div id="hold" class="hidden"><i></i></div>
+  <div id="thoughts"></div>
+  <div id="trick" class="hidden" role="status">
+    <div id="trick-title"></div>
+    <div id="trick-list"></div>
+    <div id="trick-meter" class="hidden"><i id="trick-near"></i><i id="trick-zone"></i><b id="trick-mark"></b></div>
+    <div id="trick-hint"></div>
+  </div>
+  <div id="notice"></div>
+  <div id="hints">WASD move · Mouse / arrows look · E use · Q put down · T another puff · hold B breathe · hold F skip ahead · X sober up · hold Tab to show readouts · Esc menu · F11 fullscreen</div>
+  <div id="breath" class="hidden"><div id="breath-ring"></div><span id="breath-text"></span></div>
+</div>
+
+<div id="title" class="screen">
+  <div class="card">
+    <h1>ALTERED</h1>
+    <p class="sub">A night in, in town or in the woods. An interactive impression of how different substances can feel, including the parts people leave out.</p>
+    <div class="warn">
+      <p><b>Before you start.</b> This contains drug use themes, distorted and moving imagery, colour shifts, flickering, anxious scenes and overdose. If you have epilepsy, are prone to motion sickness, or this subject is difficult for you, take care or skip it.</p>
+      <p>It is an artistic approximation, not medical information. Real experiences vary enormously and carry risks a screen cannot show. Press <kbd>X</kbd> at any moment to return to sober.</p>
+    </div>
+    <label class="check"><input type="checkbox" id="opt-comfort"> Comfort mode (gentler motion, colour and flicker)</label>
+    <div class="row">
+      <button id="btn-start" class="primary">City apartment</button>
+      <button id="btn-forest" class="primary">Forest hut</button>
+      <button class="quit">Quit</button>
+    </div>
+    <p id="loading" class="hidden" role="status">Preparing graphics… up to half a minute the first time, then much quicker.</p>
+    <p id="error"></p>
+  </div>
+</div>
+
+<div id="cabinet" class="screen hidden">
+  <div class="card wide">
+    <h2>The box</h2>
+    <p class="sub">Choose something to experience. Time is compressed: a few minutes here stands for hours.</p>
+    <div id="active-warning"></div>
+    <div id="grid"></div>
+    <div id="detail" class="hidden">
+      <h3 id="d-name"></h3>
+      <p id="d-blurb"></p>
+      <h4>How much</h4>
+      <div id="d-strength" class="choices"></div>
+      <h4>How</h4>
+      <div id="d-method" class="choices"></div>
+      <p id="d-warn"></p>
+      <button id="btn-take" class="primary">Pick it up</button>
+    </div>
+    <button class="close">Close</button>
+  </div>
+</div>
+
+<div id="mini" class="screen see hidden">
+  <div class="card" id="mini-card">
+    <h2 id="m-title"></h2>
+    <div id="m-body"></div>
+    <button class="close">Close</button>
+  </div>
+</div>
+
+<div id="radio" class="screen see side hidden">
+  <div class="card">
+    <h2>Radio</h2>
+    <p class="sub">Now: <b id="radio-now"></b></p>
+    <div class="row">
+      <button id="radio-power"></button>
+      <span id="radio-skip" class="row hidden"><button id="radio-prev">⏮ Previous</button><button id="radio-next">Next ⏭</button></span>
+    </div>
+    <div id="radio-sources" class="choices">
+      <button data-src="synth">Built-in station</button>
+      <button data-src="file">My files</button>
+      <button data-src="spotify">Spotify</button>
+    </div>
+    <h4>Play your own audio</h4>
+    <button id="radio-choose" class="primary">Choose audio files…</button>
+    <input type="file" id="radio-file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" multiple hidden>
+    <p class="small">Or drop files onto the window. These come out of the radio in the room and bend with every trip.</p>
+    <h4>Spotify</h4>
+    <form id="radio-link-form" class="linkrow">
+      <input type="text" id="radio-link" placeholder="Paste a song, album or playlist link" autocomplete="off" spellcheck="false" aria-label="Spotify link">
+      <button type="submit">Open</button>
+    </form>
+    <button id="spotify-listen">Play whatever Spotify is playing</button>
+    <p class="small">Uses the Spotify app on this computer, so full songs play through the radio with every room and trip effect. While connected the app itself is turned down. Nothing is recorded.</p>
+    <p id="spotify-state" class="small" role="status"></p>
+    <p id="radio-msg" class="small" role="status"></p>
+    <label>Radio volume <input type="range" id="radio-volume" min="0" max="100" value="80"></label>
+    <button class="close">Close</button>
+  </div>
+</div>
+
+<div id="lamp" class="screen see side hidden">
+  <div class="card">
+    <h2>Lamp</h2>
+    <div id="lamp-swatch"></div>
+    <label>Brightness <input type="range" id="lamp-bright" min="5" max="150" value="100"><output id="lamp-bright-v"></output></label>
+    <label>Warmth <input type="range" id="lamp-warm" class="warmth" min="0" max="100" value="67"><output id="lamp-warm-v"></output></label>
+    <div class="row">
+      <button id="lamp-power"></button>
+      <button class="close">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden">
+  <div class="card">
+    <h2>Paused</h2>
+    <label>Effect intensity <input type="range" id="opt-intensity" min="0" max="100" value="100"></label>
+    <label>Volume <input type="range" id="opt-volume" min="0" max="100" value="60"></label>
+    <label>Picture quality <input type="range" id="opt-quality" min="0" max="100" value="50"></label>
+    <div class="knobrow">
+      <div id="knob-sens" class="knob" aria-label="Mouse sensitivity"><div class="ring"><div class="dial"></div></div><output></output></div>
+      <div><b>Mouse sensitivity</b><p class="small">Drag up or down, scroll, or use the arrow keys.</p></div>
+    </div>
+    <label class="check"><input type="checkbox" id="opt-comfort2"> Comfort mode</label>
+    <div class="row">
+      <button id="btn-resume" class="primary">Resume</button>
+      <button id="btn-sober">Sober up now</button>
+      <button id="btn-travel">Go to the forest hut</button>
+      <button id="btn-end">End session &amp; see report</button>
+      <button class="quit">Quit game</button>
+    </div>
+  </div>
+</div>
+
+<div id="report" class="screen hidden">
+  <div class="card wide">
+    <h2 id="r-title"></h2>
+    <div id="r-body"></div>
+    <button id="btn-again" class="primary">Start a new night</button>
+  </div>
+</div>
+
+<script src="js/drugs.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/forest.js"></script>
+<script src="js/visions.js"></script>
+<script src="js/realms/core.js"></script>
+<script src="js/realms/salvia.js"></script>
+<script src="js/realms/void.js"></script>
+<script src="js/realms/lands.js"></script>
+<script src="js/realms/earth.js"></script>
+<script src="js/trips.js"></script>
+<script src="js/thoughts.js"></script>
+<script src="js/soundlist.js"></script>
+<script src="js/locations.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/hearing.js"></script>
+<script src="js/synthbeds.js"></script>
+<script src="js/sampler.js"></script>
+<script src="js/heart.js"></script>
+  <script src="js/audio.js"></script>
+<script src="js/minigames.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/smoke.js"></script>
+<script src="js/tricks.js"></script>
+<script src="js/actions.js"></script>
+<script src="js/events.js"></script>
+<script src="js/director.js"></script>
+<script src="js/transitions.js"></script>
+<script src="js/places.js"></script>
+<script src="js/ambience.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

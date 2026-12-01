@@ -1,0 +1,8 @@
+{
+  "name": "altered",
+  "productName": "ALTERED",
+  "version": "1.0.0",
+  "description": "A night in: an interactive impression of how different substances can feel.",
+  "main": "main.js",
+  "private": true
+}

@@ -1,0 +1,596 @@
+{
+ "step_wood_1": {
+  "file": "step_wood_1.ogg",
+  "title": "Different steps on wood, stone, leaves, gravel and mud: wood01.ogg",
+  "author": "TinyWorlds",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+  "shortened": false
+ },
+ "step_wood_2": {
+  "file": "step_wood_2.ogg",
+  "title": "Different steps on wood, stone, leaves, gravel and mud: wood02.ogg",
+  "author": "TinyWorlds",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+  "shortened": false
+ },
+ "step_wood_3": {
+  "file": "step_wood_3.ogg",
+  "title": "Different steps on wood, stone, leaves, gravel and mud: wood03.ogg",
+  "author": "TinyWorlds",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+  "shortened": false
+ },
+ "step_stone_1": {
+  "file": "step_stone_1.ogg",
+  "title": "Different steps on wood, stone, leaves, gravel and mud: stone01.ogg",
+  "author": "TinyWorlds",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+  "shortened": false
+ },
+ "step_leaves_1": {
+  "file": "step_leaves_1.ogg",
+  "title": "Different steps on wood, stone, leaves, gravel and mud: leaves01.ogg",
+  "author": "TinyWorlds",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+  "shortened": false
+ },
+ "step_leaves_2": {
+  "file": "step_leaves_2.ogg",
+  "title": "Different steps on wood, stone, leaves, gravel and mud: leaves02.ogg",
+  "author": "TinyWorlds",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+  "shortened": false
+ },
+ "step_gravel_1": {
+  "file": "step_gravel_1.ogg",
+  "title": "Different steps on wood, stone, leaves, gravel and mud: gravel.ogg",
+  "author": "TinyWorlds",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+  "shortened": false
+ },
+ "step_mud_1": {
+  "file": "step_mud_1.ogg",
+  "title": "Different steps on wood, stone, leaves, gravel and mud: mud02.ogg",
+  "author": "TinyWorlds",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+  "shortened": false
+ },
+ "sfx_wood_1": {
+  "file": "sfx_wood_1.ogg",
+  "title": "100 CC0 SFX: wooden_01.ogg",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/100-cc0-sfx",
+  "shortened": false
+ },
+ "sfx_wood_2": {
+  "file": "sfx_wood_2.ogg",
+  "title": "100 CC0 SFX: wooden_02.ogg",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/100-cc0-sfx",
+  "shortened": false
+ },
+ "sfx_wood_3": {
+  "file": "sfx_wood_3.ogg",
+  "title": "100 CC0 SFX: wooden_03.ogg",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/100-cc0-sfx",
+  "shortened": false
+ },
+ "sfx_metal_1": {
+  "file": "sfx_metal_1.ogg",
+  "title": "100 CC0 SFX: metal_01.ogg",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/100-cc0-sfx",
+  "shortened": false
+ },
+ "sfx_metal_2": {
+  "file": "sfx_metal_2.ogg",
+  "title": "100 CC0 SFX: metal_02.ogg",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/100-cc0-sfx",
+  "shortened": false
+ },
+ "sfx_metal_3": {
+  "file": "sfx_metal_3.ogg",
+  "title": "100 CC0 SFX: metal_03.ogg",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/100-cc0-sfx",
+  "shortened": false
+ },
+ "sfx_metal_4": {
+  "file": "sfx_metal_4.ogg",
+  "title": "100 CC0 SFX: metal_04.ogg",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/100-cc0-sfx",
+  "shortened": false
+ },
+ "sfx_metal_5": {
+  "file": "sfx_metal_5.ogg",
+  "title": "100 CC0 SFX: metal_05.ogg",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/100-cc0-sfx",
+  "shortened": false
+ },
+ "sfx_metal_6": {
+  "file": "sfx_metal_6.ogg",
+  "title": "100 CC0 SFX: metal_06.ogg",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/100-cc0-sfx",
+  "shortened": false
+ },
+ "sfx_switch_1": {
+  "file": "sfx_switch_1.ogg",
+  "title": "100 CC0 SFX: switch_01.ogg",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/100-cc0-sfx",
+  "shortened": false
+ },
+ "sfx_switch_2": {
+  "file": "sfx_switch_2.ogg",
+  "title": "100 CC0 SFX: switch_02.ogg",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/100-cc0-sfx",
+  "shortened": false
+ },
+ "sfx_paper_1": {
+  "file": "sfx_paper_1.ogg",
+  "title": "100 CC0 SFX: paper_01.ogg",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/100-cc0-sfx",
+  "shortened": false
+ },
+ "sfx_paper_2": {
+  "file": "sfx_paper_2.ogg",
+  "title": "100 CC0 SFX: paper_02.ogg",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/100-cc0-sfx",
+  "shortened": false
+ },
+ "sfx_paper_3": {
+  "file": "sfx_paper_3.ogg",
+  "title": "100 CC0 SFX: paper_03.ogg",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/100-cc0-sfx",
+  "shortened": false
+ },
+ "sfx_paper_4": {
+  "file": "sfx_paper_4.ogg",
+  "title": "100 CC0 SFX: paper_04.ogg",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/100-cc0-sfx",
+  "shortened": false
+ },
+ "sfx_door_1": {
+  "file": "sfx_door_1.ogg",
+  "title": "100 CC0 SFX: door_01.ogg",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/100-cc0-sfx",
+  "shortened": false
+ },
+ "sfx_door_2": {
+  "file": "sfx_door_2.ogg",
+  "title": "100 CC0 SFX: door_02.ogg",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/100-cc0-sfx",
+  "shortened": false
+ },
+ "sfx_gong_1": {
+  "file": "sfx_gong_1.ogg",
+  "title": "100 CC0 SFX: gong_01.ogg",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/100-cc0-sfx",
+  "shortened": false
+ },
+ "sfx_gong_2": {
+  "file": "sfx_gong_2.ogg",
+  "title": "100 CC0 SFX: gong_02.ogg",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://opengameart.org/content/100-cc0-sfx",
+  "shortened": false
+ },
+ "city_street": {
+  "file": "city_street.ogg",
+  "title": "Sunday in the city street noise1.ogg",
+  "author": "cori",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunday_in_the_city_street_noise1.ogg",
+  "shortened": false
+ },
+ "city_road": {
+  "file": "city_road.ogg",
+  "title": "Highway from bridge center.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Highway_from_bridge_center.ogg",
+  "shortened": true
+ },
+ "dog_a": {
+  "file": "dog_a.ogg",
+  "title": "Barking of a dog.ogg",
+  "author": "Amada44",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg",
+  "shortened": false
+ },
+ "dog_b": {
+  "file": "dog_b.ogg",
+  "title": "Barking dog in Rome.ogg",
+  "author": "Nicholas Gemini",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Barking_dog_in_Rome.ogg",
+  "shortened": false
+ },
+ "night_pond": {
+  "file": "night_pond.ogg",
+  "title": "Nature sounds ambience in a Dordogne pond.ogg",
+  "author": "Glaneur de sons .",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nature_sounds_ambience_in_a_Dordogne_pond.ogg",
+  "shortened": false
+ },
+ "woods_wind": {
+  "file": "woods_wind.mp3",
+  "title": "Bourne woods windy 2020-05-05 0757.mp3",
+  "author": "Robert EA Harvey",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bourne_woods_windy_2020-05-05_0757.mp3",
+  "shortened": false
+ },
+ "woods_birds": {
+  "file": "woods_birds.mp3",
+  "title": "Bourne woods Birdsong 2020-05-02 0804.mp3",
+  "author": "Robert EA Harvey",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bourne_woods_Birdsong_2020-05-02_0804.mp3",
+  "shortened": false
+ },
+ "cricket": {
+  "file": "cricket.ogg",
+  "title": "Field cricket Gryllus pennsylvanicus.ogg",
+  "author": "Thatcher",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Field_cricket_Gryllus_pennsylvanicus.ogg",
+  "shortened": false
+ },
+ "owl_a": {
+  "file": "owl_a.ogg",
+  "title": "Strix aluco male.oga",
+  "author": "Vianney Bajart",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Strix_aluco_male.oga",
+  "shortened": false
+ },
+ "owl_b": {
+  "file": "owl_b.mp3",
+  "title": "Strix varia - Barred Owl XC446889.mp3",
+  "author": "Michael & Katie LaTour",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Strix_varia_-_Barred_Owl_XC446889.mp3",
+  "shortened": false
+ },
+ "frog": {
+  "file": "frog.ogg",
+  "title": "Rana temporaria croaking at Muhalnitsa, Botevgrad, Bulgaria.ogg",
+  "author": "Dimitǎr Boevski",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rana_temporaria_croaking_at_Muhalnitsa,_Botevgrad,_Bulgaria.ogg",
+  "shortened": false
+ },
+ "brook": {
+  "file": "brook.ogg",
+  "title": "Brook sound.ogg",
+  "author": "TwoWings",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Brook_sound.ogg",
+  "shortened": false
+ },
+ "fire": {
+  "file": "fire.ogg",
+  "title": "WWS Bonfireburning.ogg",
+  "author": "Work With Sounds / Werstas",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Bonfireburning.ogg",
+  "shortened": false
+ },
+ "wolf": {
+  "file": "wolf.ogg",
+  "title": "Wolf howls.ogg",
+  "author": "unknown",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg",
+  "shortened": false
+ },
+ "crow": {
+  "file": "crow.mp3",
+  "title": "Corvus corone - Carrion Crow XC509842.mp3",
+  "author": "Marie-Lan Taÿ Pamart",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Corvus_corone_-_Carrion_Crow_XC509842.mp3",
+  "shortened": false
+ },
+ "gale": {
+  "file": "gale.ogg",
+  "title": "Howling wind.ogg",
+  "author": "Tvabutzku1234",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Howling_wind.ogg",
+  "shortened": false
+ },
+ "waves": {
+  "file": "waves.ogg",
+  "title": "Ocean Waves on a Tropical Beach.ogg",
+  "author": "Jarrod stanley",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Ocean_Waves_on_a_Tropical_Beach.ogg",
+  "shortened": true
+ },
+ "gull_a": {
+  "file": "gull_a.ogg",
+  "title": "Gull 1.ogg",
+  "author": "avphillips",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Gull_1.ogg",
+  "shortened": false
+ },
+ "gull_b": {
+  "file": "gull_b.ogg",
+  "title": "Gull 2.ogg",
+  "author": "avphillips",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Gull_2.ogg",
+  "shortened": false
+ },
+ "underwater": {
+  "file": "underwater.mp3",
+  "title": "Underwater sound of a river.mp3",
+  "author": "Thomas Bresson",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Underwater_sound_of_a_river.mp3",
+  "shortened": false
+ },
+ "bubbles": {
+  "file": "bubbles.ogg",
+  "title": "Water bubbles chortling.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Water_bubbles_chortling.ogg",
+  "shortened": false
+ },
+ "whale": {
+  "file": "whale.ogg",
+  "title": "Humpback-Whale-Song-and-Foraging-Behavior-on-an-Antarctic-Feeding-Ground-pone.0051214.s001.oga",
+  "author": "Stimpert A, Peavey L, Friedlaender A, Nowacek D",
+  "licence": "CC BY 2.5",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Humpback-Whale-Song-and-Foraging-Behavior-on-an-Antarctic-Feeding-Ground-pone.0051214.s001.oga",
+  "shortened": false
+ },
+ "mall": {
+  "file": "mall.ogg",
+  "title": "Shopping mall less crowded.ogg",
+  "author": "natalie",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Shopping_mall_less_crowded.ogg",
+  "shortened": false
+ },
+ "crowd": {
+  "file": "crowd.ogg",
+  "title": "1 minute at the alexa mall in berlin.ogg",
+  "author": "thore",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:1_minute_at_the_alexa_mall_in_berlin.ogg",
+  "shortened": false
+ },
+ "church": {
+  "file": "church.ogg",
+  "title": "Church people walking steps with reverb.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Church_people_walking_steps_with_reverb.ogg",
+  "shortened": false
+ },
+ "organ": {
+  "file": "organ.ogg",
+  "title": "Hartford City Presbyterian Pipe Organ.ogg",
+  "author": "TwoScarsUp",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Hartford_City_Presbyterian_Pipe_Organ.ogg",
+  "shortened": false
+ },
+ "lift": {
+  "file": "lift.ogg",
+  "title": "Elevator ride.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Elevator_ride.ogg",
+  "shortened": false
+ },
+ "breath": {
+  "file": "breath.ogg",
+  "title": "Breathing man.ogg",
+  "author": "hugh",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Breathing_man.ogg",
+  "shortened": false
+ },
+ "creak_door": {
+  "file": "creak_door.ogg",
+  "title": "Door handle creaking.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Door_handle_creaking.ogg",
+  "shortened": false
+ },
+ "knock": {
+  "file": "knock.ogg",
+  "title": "Knocking on wood or door.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Knocking_on_wood_or_door.ogg",
+  "shortened": false
+ },
+ "drink": {
+  "file": "drink.ogg",
+  "title": "Drinking a glass of wat.ogg",
+  "author": "ezwa",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Drinking_a_glass_of_wat.ogg",
+  "shortened": false
+ },
+ "pour": {
+  "file": "pour.ogg",
+  "title": "Pouring water in mug in sink.ogg",
+  "author": "earthcalling",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Pouring_water_in_mug_in_sink.ogg",
+  "shortened": false
+ },
+ "gulp": {
+  "file": "gulp.ogg",
+  "title": "Swallowing gulp.ogg",
+  "author": "gregoryweir",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Swallowing_gulp.ogg",
+  "shortened": false
+ },
+ "snowsteps": {
+  "file": "snowsteps.mp3",
+  "title": "Walking through snow.mp3",
+  "author": "Lukas Beck",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Walking_through_snow.mp3",
+  "shortened": false
+ },
+ "supermarket": {
+  "file": "supermarket.ogg",
+  "title": "Buy two, get one free, Lee's Supermarket, San Jose, California.oga",
+  "author": "Minh Nguyen",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Buy_two,_get_one_free,_Lee%27s_Supermarket,_San_Jose,_California.oga",
+  "shortened": true
+ },
+ "playground": {
+  "file": "playground.ogg",
+  "title": "Douzen kids on playground.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Douzen_kids_on_playground.ogg",
+  "shortened": false
+ },
+ "subway": {
+  "file": "subway.ogg",
+  "title": "TTC Subway Line 2 Ambience - Dufferin to Ossington (Freesound).ogg",
+  "author": "PascalHD",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:TTC_Subway_Line_2_Ambience_-_Dufferin_to_Ossington_(Freesound).ogg",
+  "shortened": false
+ },
+ "tunnel": {
+  "file": "tunnel.ogg",
+  "title": "WWS TheStationTunnelOfTheTampereStation.ogg",
+  "author": "Work With Sounds / Werstas",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_TheStationTunnelOfTheTampereStation.ogg",
+  "shortened": false
+ },
+ "poolhall": {
+  "file": "poolhall.ogg",
+  "title": "Indoor swimming pool hall.ogg",
+  "author": "stephan",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Indoor_swimming_pool_hall.ogg",
+  "shortened": false
+ }
+}
